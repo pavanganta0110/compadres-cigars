@@ -185,8 +185,8 @@ describe("Ruff Ryders / Chi State of Mind / Queens Court", () => {
     await db.exec(sql); await db.exec(sql);
     const brands = (await db.query<{ slug: string }>("select slug from brands where slug in ('ruff-ryders-cigars','chi-state-of-mind-cigars')")).rows;
     expect(brands).toHaveLength(2);
-    const prods = (await db.query<{ sku: string; active: boolean; stock: number }>("select sku, active, stock from products where sku like 'RUFFRYDERS-%' or sku like 'CSM-%' or sku = 'JETSMOKE-QUEENSCOURT-52X6-20'")).rows;
-    expect(prods).toHaveLength(6);
+    const prods = (await db.query<{ sku: string; active: boolean; stock: number }>("select sku, active, stock from products where sku like 'RUFFRYDERS-%' or sku like 'CSM-%' or sku like 'JETSMOKE-%'")).rows;
+    expect(prods).toHaveLength(9);
     expect(prods.every((p) => !p.active && p.stock === 0)).toBe(true);
   });
 });

@@ -1,6 +1,6 @@
 -- New brands from the owner's Dec 15 photos: Ruff Ryders Cigars and Chi State of Mind Cigars; first Jet Smoke product (Queens Court).
 -- Everything is created INACTIVE (hidden from the shop) with stock 0 until the owner gives counts. Ruff Ryders prices are the owner's handwritten ecommerce prices from the price sheet;
--- Jet Smoke and Chi State of Mind prices are still $0 placeholders. Blend facts come only from the boxes in the photos and the price sheet. Idempotent.
+-- Jet Smoke prices are also the owner's handwritten ecommerce prices; Chi State of Mind prices are still $0 placeholders. Blend facts come only from the boxes in the photos and the price sheet. Idempotent.
 insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
 select 'ruff-ryders-cigars', 'Ruff Ryders Cigars', 'Estd. 1988',
   'Ruff Ryders cigars: Habano and Chocolate robustos, and a Cameroon lancero.',
@@ -17,7 +17,10 @@ where not exists (select 1 from brands where slug = 'chi-state-of-mind-cigars');
 
 insert into products (brand_id, slug, sku, name, short_description, description, price_cents, stock, box_quantity, vitola, length_in, ring_gauge, country_of_origin, strength, wrapper, binder, filler, flavor_profile, placeholder_price, active)
 select * from (values
-((select id from brands where slug='jet-smoke-cigars'), 'queens-court-toro-box-of-20', 'JETSMOKE-QUEENSCOURT-52X6-20', 'Queens Court Toro — Box of 20', 'Toro, 52 x 6. Box of 20. Sweet-tipped.', E'Inspired by Jason “The Jet” Terry. Sweet-tipped elegance with notes of vanilla and honey. Sold by the box only.', 0, 0, 20, 'Toro', 6, 52, null, null, null, null, null, 'Vanilla, honey', true, false),
+((select id from brands where slug='jet-smoke-cigars'), 'queens-court-toro-box-of-20', 'JETSMOKE-QUEENSCOURT-52X6-20', 'Queens Court Toro — Box of 20', 'Toro, 52 x 6, Cameroon. Box of 20.', E'Inspired by Jason “The Jet” Terry. Sweet-tipped elegance with notes of vanilla and honey. Sold by the box only.', 27999, 0, 20, 'Toro', 6, 52, null, null, 'Cameroon', null, null, 'Vanilla, honey', false, false),
+((select id from brands where slug='jet-smoke-cigars'), '6th-man-torpedo-box-of-20', 'JETSMOKE-6THMAN-60X6-20', '6th Man Torpedo — Box of 20', 'Torpedo, 60 x 6, Habano. Box of 20.', 'A reliable, balanced Habano with clutch flavor. Sold by the box only.', 27999, 0, 20, 'Torpedo', 6, 60, null, null, 'Habano', null, null, null, false, false),
+((select id from brands where slug='jet-smoke-cigars'), 'draft-pick-robusto-box-of-20', 'JETSMOKE-DRAFTPICK-52X5-20', 'Draft Pick Robusto — Box of 20', 'Robusto, 52 x 5, Connecticut. Box of 20.', 'A smooth, classic Connecticut. Sold by the box only.', 26999, 0, 20, 'Robusto', 5, 52, null, null, 'Connecticut', null, null, null, false, false),
+((select id from brands where slug='jet-smoke-cigars'), 'champion-box-press-box-of-10', 'JETSMOKE-CHAMPION-60X6-10', 'Champion Box Press — Box of 10', 'Box press, 60 x 6, Corojo. Box of 10.', 'Sold by the box only.', 16999, 0, 10, 'Box Press', 6, 60, null, null, 'Corojo', null, null, null, false, false),
 ((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-habano-robusto-box-of-20', 'RUFFRYDERS-HABANO-50X5-20', 'Ruff Ryders Habano Robusto — Box of 20', 'Robusto, 50 x 5, Habano. Box of 20.', 'Sold by the box only.', 29999, 0, 20, 'Robusto', 5, 50, null, null, 'Habano', null, null, null, false, false),
 ((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-chocolate-robusto-box-of-20', 'RUFFRYDERS-CHOCOLATE-50X5-20', 'Ruff Ryders Chocolate Robusto — Box of 20', 'Robusto, 50 x 5, Chocolate. Box of 20.', 'Sold by the box only.', 29999, 0, 20, 'Robusto', 5, 50, null, null, 'Chocolate', null, null, null, false, false),
 ((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-cameroon-lancero-box-of-10', 'RUFFRYDERS-CAMEROON-47X7-10', 'Ruff Ryders Cameroon Lancero — Box of 10', 'Lancero, 47 x 7, Cameroon. Box of 10.', 'Sold by the box only.', 16999, 0, 10, 'Lancero', 7, 47, null, null, 'Cameroon', null, null, null, false, false),
@@ -42,6 +45,10 @@ from (values
 ) as i(sku, path, alt, position)
 join products p on p.sku = i.sku
 where not exists (select 1 from product_images x where x.product_id = p.id and x.path = i.path);
+
+-- Jet Smoke text: the blends now have sizes and prices (still hidden until stock is set).
+update brands set short_description = 'Premium cigars led by former NBA champion Jason “The Jet” Terry and Cyrus Rodgers: Queens Court, 6th Man, Draft Pick and Champion.'
+where slug = 'jet-smoke-cigars' and short_description like '%coming soon%';
 
 -- Extra Rapper's Delight pictures on the existing Sugarhill box.
 insert into product_images (product_id, path, alt, position)
