@@ -4,14 +4,14 @@
 insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
 select 'ruff-ryders-cigars', 'Ruff Ryders Cigars', 'Estd. 1988',
   'Ruff Ryders cigars: Habano and Chocolate robustos, and a Cameroon lancero.',
-  E'Ruff Ryders is the hip-hop and lifestyle brand founded in 1988, now on a cigar band. The line has two 50 x 5 robustos, Habano and Chocolate, in boxes of 20, and a 47 x 7 Cameroon lancero in a box of 10. The lids carry the Ruff Ryders “R”.',
+  E'Ruff Ryders started in 1988, when siblings Joaquin “Waah”, Darrin “Dee” and Chivon Dean set out to build a company from Yonkers, New York. It grew into one of hip-hop’s defining labels and crews, home to DMX, Eve, The LOX (Jadakiss, Sheek Louch and Styles P), Drag-On and producer Swizz Beatz, and it became a lifestyle brand known for its silver “R” and its motorcycle culture.\n\nThis cigar line carries that name on its band: two 50 x 5 robustos, Habano and Chocolate, in boxes of 20, and a 47 x 7 Cameroon lancero in a box of 10. Every lid wears the Ruff Ryders “R”.',
   '/images/ruff-ryders-logo.jpg', '/images/ruff-ryders-habano-box.jpg', '#c8372d', 'default', 60
 where not exists (select 1 from brands where slug = 'ruff-ryders-cigars');
 
 insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
 select 'chi-state-of-mind-cigars', 'Chi State of Mind Cigars', 'Bautizado en Fuego',
   'Boutique Nicaraguan puros from Chicago: Bautizado en Fuego and El Segador de Fuego.',
-  E'Chi State of Mind Cigars (CSM Cigars) is a premium boutique cigar company founded in 2023 by Rob “Zilla” Rodriguez of Chicago. Its signature line is Bautizado en Fuego, a medium-to-full Puro Nica rolled in Estelí, Nicaragua. A limited edition, El Segador de Fuego, sits beside it.',
+  E'Chi State of Mind Cigars, known as CSM Cigars, is a premium boutique cigar company founded in 2023 by Rob “Zilla” Rodriguez of Chicago. It is built around one signature line, Bautizado en Fuego, “baptized in fire”: a Puro Nica with a maduro wrapper, Condega binder and Condega and Pueblo Nuevo filler, rolled in Estelí, Nicaragua. It is medium to full in strength, with notes of chocolate, pepper, nuts, leather and earth.\n\nBeside it sits El Segador de Fuego, “the reaper of fire”, a limited edition with a Habano Nicaragua wrapper, a Jalapa binder, and Pueblo Nuevo and Estelí filler, with notes of cream, vanilla, white chocolate and white pepper. The brand also sells its own ashtrays, torches and apparel.',
   null, '/images/chi-bautizado-box.jpg', '#d6ad68', 'default', 70
 where not exists (select 1 from brands where slug = 'chi-state-of-mind-cigars');
 
