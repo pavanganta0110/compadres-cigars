@@ -120,7 +120,7 @@ describe("brand stories", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ name: "Jet Smoke Cigars", tagline: "Premium Cigars for Champions", template: "default", active: true });
     expect(rows[0].story).toContain("Jason “The Jet” Terry");
-    expect((await db.query("select 1 from products p join brands b on b.id = p.brand_id where b.slug = 'jet-smoke-cigars' and p.active")).rows).toHaveLength(0);
+    expect((await db.query("select 1 from products p join brands b on b.id = p.brand_id where b.slug = 'jet-smoke-cigars' and p.active and p.price_cents = 0")).rows).toHaveLength(0);
   });
   it("Compadres is the first brand", async () => {
     const sql = readFileSync("supabase/migrations/20261103000037_compadres_first.sql", "utf8");
@@ -180,13 +180,16 @@ describe("belicoso and robusto whole cut-outs", () => {
 });
 
 describe("Ruff Ryders / Chi State of Mind / Queens Court", () => {
-  it("adds the new brands and hidden products, safely run twice", async () => {
+  it("adds the new brands and their products, safely run twice", async () => {
     const sql = readFileSync("supabase/migrations/20261215000044_ruff_ryders_chi_jet_products.sql", "utf8");
     await db.exec(sql); await db.exec(sql);
     const brands = (await db.query<{ slug: string }>("select slug from brands where slug in ('ruff-ryders-cigars','chi-state-of-mind-cigars')")).rows;
     expect(brands).toHaveLength(2);
     const prods = (await db.query<{ sku: string; active: boolean; stock: number }>("select sku, active, stock from products where sku like 'RUFFRYDERS-%' or sku like 'CSM-%' or sku like 'JETSMOKE-%'")).rows;
     expect(prods).toHaveLength(9);
-    expect(prods.every((p) => !p.active && p.stock === 0)).toBe(true);
+    // migration 45 gives all nine stock 10 and shows the seven that have prices; the two Chi State of Mind blends stay hidden
+    expect(prods.every((p) => p.stock === 10)).toBe(true);
+    expect(prods.filter((p) => p.active)).toHaveLength(7);
+    expect(prods.filter((p) => !p.active).map((p) => p.sku).sort()).toEqual(["CSM-BAUTIZADO-MADURO-54X6-10", "CSM-SEGADOR-LIMITED-5"]);
   });
 });

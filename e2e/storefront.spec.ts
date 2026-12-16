@@ -135,7 +135,8 @@ test.describe("business name", () => {
       await enter(page, path);
       const text = (await page.locator("body").innerText()).toLowerCase();
       // "Compadres Cigars" is now one of the brands (its name appears in the nav, tiles and product names), so only the legal pages must stay free of it.
-      if (path.startsWith("/legal")) expect(text, `${path} still mentions the old name`).not.toContain("compadres");
+      // The nav lists Compadres Cigars on every page, so check only the legal text itself.
+      if (path.startsWith("/legal")) expect((await page.locator("main").innerText()).toLowerCase(), `${path} still mentions the old name`).not.toContain("compadres");
       await expect(page).toHaveTitle(/Lion Cigars/);
     }
   });
