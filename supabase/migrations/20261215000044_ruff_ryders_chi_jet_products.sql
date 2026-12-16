@@ -1,0 +1,54 @@
+-- New brands from the owner's Dec 15 photos: Ruff Ryders Cigars and Chi State of Mind Cigars; first Jet Smoke product (Queens Court).
+-- Everything is created INACTIVE (hidden from the shop) with a placeholder price of $0 and stock 0: the owner has not given prices or counts.
+-- Blend facts come only from the boxes in the photos. Idempotent.
+insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
+select 'ruff-ryders-cigars', 'Ruff Ryders Cigars', 'Estd. 1988',
+  'Ruff Ryders cigars in three wrappers: Habano, Chocolate and Cameroon.',
+  E'Ruff Ryders is the hip-hop and lifestyle brand founded in 1988, now on a cigar band. The line is built in three wrappers: Habano, Chocolate and Cameroon. The 50 x 5 boxes hold 20 cigars and carry the Ruff Ryders “R” on the lid.',
+  '/images/ruff-ryders-logo.jpg', '/images/ruff-ryders-habano-box.jpg', '#c8372d', 'default', 60
+where not exists (select 1 from brands where slug = 'ruff-ryders-cigars');
+
+insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
+select 'chi-state-of-mind-cigars', 'Chi State of Mind Cigars', 'Bautizado en Fuego',
+  'Boutique Nicaraguan puros from Chicago: Bautizado en Fuego and El Segador de Fuego.',
+  E'Chi State of Mind Cigars (CSM Cigars) is a premium boutique cigar company founded in 2023 by Rob “Zilla” Rodriguez of Chicago. Its signature line is Bautizado en Fuego, a medium-to-full Puro Nica rolled in Estelí, Nicaragua. A limited edition, El Segador de Fuego, sits beside it.',
+  null, '/images/chi-bautizado-box.jpg', '#d6ad68', 'default', 70
+where not exists (select 1 from brands where slug = 'chi-state-of-mind-cigars');
+
+insert into products (brand_id, slug, sku, name, short_description, description, price_cents, stock, box_quantity, vitola, length_in, ring_gauge, country_of_origin, strength, wrapper, binder, filler, flavor_profile, placeholder_price, active)
+select * from (values
+((select id from brands where slug='jet-smoke-cigars'), 'queens-court-toro-box-of-20', 'JETSMOKE-QUEENSCOURT-52X6-20', 'Queens Court Toro — Box of 20', 'Toro, 52 x 6. Box of 20. Sweet-tipped.', E'Inspired by Jason “The Jet” Terry. Sweet-tipped elegance with notes of vanilla and honey. Sold by the box only.', 0, 0, 20, 'Toro', 6, 52, null, null, null, null, null, 'Vanilla, honey', true, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-habano-box-of-20', 'RUFFRYDERS-HABANO-50X5-20', 'Ruff Ryders Habano — Box of 20', '50 x 5, Habano. Box of 20.', 'Sold by the box only.', 0, 0, 20, 'Robusto', 5, 50, null, null, 'Habano', null, null, null, true, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-chocolate-box-of-20', 'RUFFRYDERS-CHOCOLATE-50X5-20', 'Ruff Ryders Chocolate — Box of 20', '50 x 5, Chocolate. Box of 20.', 'Sold by the box only.', 0, 0, 20, 'Robusto', 5, 50, null, null, 'Chocolate', null, null, null, true, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-cameroon', 'RUFFRYDERS-CAMEROON', 'Ruff Ryders Cameroon', 'Long format, Cameroon wrapper.', 'Size and box count to be confirmed.', 0, 0, 20, null, null, null, null, null, 'Cameroon', null, null, null, true, false),
+((select id from brands where slug='chi-state-of-mind-cigars'), 'bautizado-en-fuego-maduro-box-of-10', 'CSM-BAUTIZADO-MADURO-54X6-10', 'Bautizado en Fuego Maduro — Box of 10', 'Toro, 6 x 54. Puro Nica, medium to full.', E'Maduro wrapper, Condega binder, Condega and Pueblo Nuevo filler, made in Estelí, Nicaragua. Notes of chocolate, pepper, nuts, leather and earth. Sold by the box only.', 0, 0, 10, 'Toro', 6, 54, 'Nicaragua', 'medium-full', 'Maduro', 'Condega', 'Condega and Pueblo Nuevo', 'Chocolate, pepper, nuts, leather, earth', true, false),
+((select id from brands where slug='chi-state-of-mind-cigars'), 'el-segador-de-fuego-limited-edition-box-of-5', 'CSM-SEGADOR-LIMITED-5', 'El Segador de Fuego Limited Edition — Box of 5', 'Limited edition, Habano Nicaragua wrapper, medium to full.', E'Habano Nicaragua wrapper, Jalapa binder, Pueblo Nuevo and Estelí filler, made in Estelí, Nicaragua. Notes of earth, cream, vanilla, white chocolate and white pepper. Limited edition. Sold by the box only.', 0, 0, 5, null, null, null, 'Nicaragua', 'medium-full', 'Habano Nicaragua', 'Jalapa', 'Pueblo Nuevo and Estelí', 'Earth, cream, vanilla, white chocolate, white pepper', true, false)
+) as v(brand_id, slug, sku, name, short_description, description, price_cents, stock, box_quantity, vitola, length_in, ring_gauge, country_of_origin, strength, wrapper, binder, filler, flavor_profile, placeholder_price, active)
+where v.brand_id is not null and not exists (select 1 from products p where p.sku = v.sku);
+
+insert into product_images (product_id, path, alt, position)
+select p.id, i.path, i.alt, i.position
+from (values
+  ('JETSMOKE-QUEENSCOURT-52X6-20', '/images/jetsmoke-queens-court-box.jpg', 'Open box of twenty Jet Smoke Queens Court toros, lid inspired by Jason “The Jet” Terry', 0),
+  ('RUFFRYDERS-HABANO-50X5-20', '/images/ruff-ryders-habano-box.jpg', 'Open box of twenty Ruff Ryders Habano cigars', 0),
+  ('RUFFRYDERS-HABANO-50X5-20', '/images/ruff-ryders-habano-cigar.jpg', 'A single Ruff Ryders Habano cigar', 1),
+  ('RUFFRYDERS-CHOCOLATE-50X5-20', '/images/ruff-ryders-chocolate-box.jpg', 'Open box of twenty Ruff Ryders Chocolate cigars', 0),
+  ('RUFFRYDERS-CHOCOLATE-50X5-20', '/images/ruff-ryders-chocolate-cigar.jpg', 'A single Ruff Ryders Chocolate cigar', 1),
+  ('RUFFRYDERS-CAMEROON', '/images/ruff-ryders-cameroon-cigar.jpg', 'A single Ruff Ryders Cameroon cigar', 0),
+  ('CSM-BAUTIZADO-MADURO-54X6-10', '/images/chi-bautizado-box.jpg', 'Open box of ten Bautizado en Fuego Maduro cigars', 0),
+  ('CSM-BAUTIZADO-MADURO-54X6-10', '/images/chi-bautizado-cigar.jpg', 'A single Bautizado en Fuego Maduro cigar', 1),
+  ('CSM-SEGADOR-LIMITED-5', '/images/chi-segador-box.jpg', 'Open box of five El Segador de Fuego limited edition cigars', 0),
+  ('CSM-SEGADOR-LIMITED-5', '/images/chi-segador-cigar.jpg', 'A single El Segador de Fuego cigar', 1)
+) as i(sku, path, alt, position)
+join products p on p.sku = i.sku
+where not exists (select 1 from product_images x where x.product_id = p.id and x.path = i.path);
+
+-- Extra Rapper's Delight pictures on the existing Sugarhill box.
+insert into product_images (product_id, path, alt, position)
+select p.id, i.path, i.alt, i.position
+from (values
+  ('/images/sugarhill-rappers-delight-box.jpg', 'Open box of ten Rapper’s Delight cigars with the blue vinyl-record band', 5),
+  ('/images/sugarhill-rappers-delight-cigar.jpg', 'A single Rapper’s Delight cigar with the blue vinyl-record band', 6)
+) as i(path, alt, position)
+join products p on p.sku = 'SUGARHILL-RD-10'
+where not exists (select 1 from product_images x where x.product_id = p.id and x.path = i.path);
