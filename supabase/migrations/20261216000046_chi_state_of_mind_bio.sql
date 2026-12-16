@@ -1,0 +1,10 @@
+-- Chi State of Mind Cigars: the brand's own bio (sent by the brand), and the Segador's real size (7 x 38 Lancero). Idempotent.
+update brands set
+  tagline = 'Chicago Roots. Nicaraguan Craft.',
+  short_description = 'Est. 2023. A boutique cigar house from Chicago, with every blend made in Estelí, Nicaragua.',
+  story = E'Est. 2023 | Chicago Roots. Nicaraguan Craft.\n\nFounded in 2023 by Chicago native Robert Rodriguez, Chi State of Mind Cigars is a boutique cigar house born from a deep respect for tradition, brotherhood, and the art of the leaf. Driven by a relentless entrepreneurial spirit and a hands-on dedication to quality, Robert established the brand on three non-negotiable pillars: integrity, passion, and uncompromising craftsmanship.\n\nWhat started as a vision to bring authentic, community-driven cigar culture to enthusiasts has grown into a standout boutique name across the Midwest, uniting gritty Chicago street pride with refined, approachable hospitality. Because at Chi State of Mind Cigars, the philosophy is simple: cigar culture is a movement, and beyond cigars, we host memories.\n\nThe Signature Lineup\n\nEvery Chi State of Mind blend is expertly crafted in Estelí, Nicaragua, using rich, hand-selected tobaccos aged and rolled to deliver complexity, balance, and a memorable draw from first light to final ash.\n\nBautizado en Fuego (Baptized in Fire): the flagship expression of the brand. Bold, full-bodied, and built for smokers who appreciate deep, commanding flavor.\n\nFuego y Ceniza (Fire and Ash): a smooth, refined balance of richness and nuance, crafted to celebrate the quiet camaraderie of a great smoke.\n\nEl Segador de Fuego (The Reaper of Fire): the highly anticipated Limited Edition 7 x 38 Lancero, an artisan vitola designed for the true aficionado seeking concentrated wrapper flavor and master-level construction.'
+where slug = 'chi-state-of-mind-cigars';
+
+update products set vitola = 'Lancero', length_in = 7, ring_gauge = 38,
+  short_description = 'Limited edition Lancero, 7 x 38, Habano Nicaragua wrapper. Box of 5.'
+where sku = 'CSM-SEGADOR-LIMITED-5';

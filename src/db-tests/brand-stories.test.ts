@@ -192,4 +192,14 @@ describe("Ruff Ryders / Chi State of Mind / Queens Court", () => {
     expect(prods.filter((p) => p.active)).toHaveLength(7);
     expect(prods.filter((p) => !p.active).map((p) => p.sku).sort()).toEqual(["CSM-BAUTIZADO-MADURO-54X6-10", "CSM-SEGADOR-LIMITED-5"]);
   });
+  it("Chi State of Mind has the brand's own bio and the Segador is a 7 x 38 Lancero, safely run twice", async () => {
+    const sql = readFileSync("supabase/migrations/20261216000046_chi_state_of_mind_bio.sql", "utf8");
+    await db.exec(sql); await db.exec(sql);
+    const b = (await db.query<{ story: string; tagline: string }>("select story, tagline from brands where slug = 'chi-state-of-mind-cigars'")).rows[0];
+    expect(b.tagline).toBe("Chicago Roots. Nicaraguan Craft.");
+    expect(b.story).toContain("Robert Rodriguez");
+    const p = (await db.query<{ vitola: string; length_in: string; ring_gauge: number }>("select vitola, length_in, ring_gauge from products where sku = 'CSM-SEGADOR-LIMITED-5'")).rows[0];
+    expect(p).toMatchObject({ vitola: "Lancero", ring_gauge: 38 });
+    expect(Number(p.length_in)).toBe(7);
+  });
 });
