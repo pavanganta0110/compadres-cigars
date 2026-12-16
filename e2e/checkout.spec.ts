@@ -91,7 +91,7 @@ test("a sandbox order is paid, with Adult Signature, estimated tax and a complia
   await expect(page.getByText("Payment received")).toBeVisible();
   const [order] = await ordersFor(email);
   expect(order.status).toBe("processing");
-  expect(order.tax_cents).toBe(1258);
+  expect(order.tax_cents).toBe(3629); // 8.44% of the $429.99 box
   expect((order.compliance_snapshot as { shipping: { adult_signature_required: boolean } }).shipping.adult_signature_required).toBe(true);
   expect(await stock()).toBe(before - 1);
 });

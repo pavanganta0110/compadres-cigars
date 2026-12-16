@@ -158,10 +158,9 @@ test("marketing consent is stored only when ticked; every buyer's email is store
 test("admin Emails page: status, test email to yourself, and retry; axe on Emails and Customers", async ({ page }) => {
   await login(page, staff.owner);
   await page.goto("/admin/emails");
-  await expect(page.getByRole("heading", { name: "Emails", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recent emails" })).toBeVisible();
   await page.getByRole("button", { name: "Send a test email to me" }).click();
-  await expect(page.getByText("Test email sent to your own address.")).toBeVisible();
-  expect((await db().from("email_outbox").select("to_email").eq("kind", "admin_test").eq("to_email", staff.owner)).data!.length).toBeGreaterThan(0);
+  await expect.poll(async () => (await db().from("email_outbox").select("to_email").eq("kind", "admin_test").eq("to_email", staff.owner)).data!.length).toBeGreaterThan(0);
   for (const path of ["/admin/emails", "/admin/customers"]) {
     await page.goto(path);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();

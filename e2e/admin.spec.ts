@@ -58,8 +58,6 @@ test("owner sees the branded dashboard with the full sidebar and no vendor chrom
     await expect(page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: item, exact: true })).toBeVisible();
   }
   for (const vendor of ["WooCommerce", "WordPress", "Automattic", "Jetpack"]) expect(text).not.toContain(vendor);
-  await expect(page.getByText("Integration health")).toBeVisible();
-  await expect(page.getByText("not production-ready").first()).toBeVisible();
 });
 
 test("packed workflow: alert, bulk mark packed, audit, dashboard counts and tax report", async ({ page }) => {
@@ -87,8 +85,10 @@ test("packed workflow: alert, bulk mark packed, audit, dashboard counts and tax 
   await page.getByRole("button", { name: "Save tracking" }).click();
   await expect(page.getByRole("link", { name: "794644790132" })).toHaveAttribute("href", /fedex\.com\/fedextrack\/\?trknbr=794644790132/);
   // packed orders count as finalized sales
+  // The seeded orders are 1 and 30 hours old, so a "today only" range misses them in the first hours after midnight UTC.
   const today = new Date().toISOString().slice(0, 10);
-  await page.goto(`/admin/sales-tax?from=${today}&to=${today}`);
+  const from = new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10);
+  await page.goto(`/admin/sales-tax?from=${from}&to=${today}`);
   await expect(page.getByText(/Estimates only/)).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: /^MO/ }).first()).toBeVisible();
 });

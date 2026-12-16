@@ -40,12 +40,13 @@ test("browse: home, shop (no filter bar), brands, product", async ({ page }) => 
   await page.goto("/brands/sugarhill");
   await expect(page.getByRole("heading", { level: 1, name: "Sugarhill" })).toBeVisible();
   await page.goto("/products/the-plug-box-of-10");
-  await expect(page.getByText("$149.00").first()).toBeVisible();
+  await expect(page.getByText("$429.99").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Add to Cart" })).toBeEnabled();
 });
 
 for (const path of ["/", "/shop", "/brands/ronald-isley", "/brands/sugarhill", "/products/rappers-delight-box-of-10", "/legal/privacy", "/legal/terms", "/legal/age-policy", "/legal/shipping", "/legal/returns", "/legal/restrictions"]) {
   test(`axe: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" }); // no fade-in animation, so axe reads the final colours
     await enter(page, path);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
@@ -128,13 +129,14 @@ test.describe("business name", () => {
   test("the age gate and the storefront say Lion Cigars and never the old name", async ({ page }) => {
     await page.goto("/age-gate");
     await expect(page.getByText("Lion Cigars", { exact: true }).first()).toBeVisible();
-    expect(await page.title()).toContain("Lion Cigars");
+    await expect(page).toHaveTitle(/Lion Cigars/);
     expect((await page.locator("body").innerText()).toLowerCase()).not.toContain("compadres");
     for (const path of ["/", "/shop", "/legal/privacy", "/legal/terms"]) {
       await enter(page, path);
       const text = (await page.locator("body").innerText()).toLowerCase();
-      expect(text, `${path} still mentions the old name`).not.toContain("compadres");
-      expect(await page.title()).toContain("Lion Cigars");
+      // "Compadres Cigars" is now one of the brands (its name appears in the nav, tiles and product names), so only the legal pages must stay free of it.
+      if (path.startsWith("/legal")) expect(text, `${path} still mentions the old name`).not.toContain("compadres");
+      await expect(page).toHaveTitle(/Lion Cigars/);
     }
   });
 });
