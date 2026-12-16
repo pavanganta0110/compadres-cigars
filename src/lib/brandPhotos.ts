@@ -34,9 +34,12 @@ export const BRAND_PHOTOS: Record<string, BrandPhotos> = {
     strip: {
       eyebrow: "The family",
       photos: [
-        { src: "/images/ruff-ryders-dmx.jpg", alt: "DMX shouting, wearing a heavy chain, with his name in black lettering", pos: "0% 30%" },
+        { src: "/images/ruff-ryders-dmx.jpg", alt: "DMX shouting, wearing a heavy chain, with his name in black lettering", pos: "65% 30%" },
         { src: "/images/ruff-ryders-eve.jpg", alt: "Eve performing on stage with a microphone, in long black gloves", pos: "45% 30%" },
         { src: "/images/ruff-ryders-the-lox.jpg", alt: "The three members of The LOX performing on stage in black varsity jackets", pos: "50% 35%" },
+        { src: "/images/ruff-ryders-swizz-beatz.jpg", alt: "Swizz Beatz in round goggles, a green-brimmed cap and a leather jacket", pos: "50% 30%" },
+        { src: "/images/ruff-ryders-drag-on.jpg", alt: "Drag-On in sunglasses and a New York cap outside a brick warehouse", pos: "45% 30%" },
+        { src: "/images/ruff-ryders-riders.jpg", alt: "Ruff Ryders riders in black jackets with the silver R, heading down a highway on motorcycles", pos: "60% 50%" },
       ],
     },
   },
