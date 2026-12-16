@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatUsd } from "@/lib/domain/money";
 import type { Product } from "@/lib/catalog";
 import { StrengthMeter } from "@/components/StrengthMeter";
+import { BRAND_TILES } from "@/lib/brandTiles";
 
 /** One-line facts for a card: size and box count, only what we actually have. */
 function cardFacts(p: Product): string {
@@ -12,11 +13,14 @@ function cardFacts(p: Product): string {
 
 export function ProductCard({ product }: { product: Product }) {
   const img = product.images[0];
+  // No photo yet: show the brand's logo instead of an empty black square.
+  const mark = !img ? BRAND_TILES[product.brand.slug] : undefined;
   const soldOut = product.stock <= 0;
   return (
     <article className="card">
       <Link href={`/products/${product.slug}`} className="card-media" aria-label={product.name}>
         {img && <Image src={img.path} alt={img.alt} fill sizes="(max-width:700px) 100vw, 360px" />}
+        {mark && <Image className="card-fallback" src={mark.mark} alt={`${product.brand.name} logo`} fill sizes="(max-width:700px) 100vw, 360px" />}
         {soldOut && <span className="card-badge">Sold out</span>}
       </Link>
       <div className="card-body">
