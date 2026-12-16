@@ -28,6 +28,18 @@ export const BRAND_PHOTOS: Record<string, BrandPhotos> = {
       ],
     },
   },
+  "ruff-ryders-cigars": {
+    side: { src: "/images/ruff-ryders-waah-dean.jpg", alt: "Joaquin “Waah” Dean of Ruff Ryders in a navy blazer and white shirt", pos: "50% 25%", ratio: "5 / 6" },
+    band: { src: "/images/ruff-ryders-wheelie.jpg", alt: "A rider pulling a wheelie on a motorcycle beside a stadium at dusk, in black and white", pos: "30% 60%" },
+    strip: {
+      eyebrow: "The family",
+      photos: [
+        { src: "/images/ruff-ryders-dmx.jpg", alt: "DMX shouting, wearing a heavy chain, with his name in black lettering", pos: "45% 30%" },
+        { src: "/images/ruff-ryders-eve.jpg", alt: "Eve performing on stage with a microphone, in long black gloves", pos: "45% 30%" },
+        { src: "/images/ruff-ryders-the-lox.jpg", alt: "The three members of The LOX performing on stage in black varsity jackets", pos: "50% 35%" },
+      ],
+    },
+  },
   "compadres-cigars": {
     hero: { src: "/images/compadres-hero-cigar-whiskey.jpg", alt: "", pos: "50% 50%" },
     side: { src: "/images/compadres-still-life.jpg", alt: "A vintage typewriter, a framed old portrait, a hand-carved Compadres ashtray with a cigar resting on it, two glasses of amber liqueur and two Compadres cigars on a weathered wooden table", pos: "50% 50%", ratio: "2 / 3" },
