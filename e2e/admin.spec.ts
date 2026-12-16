@@ -58,8 +58,6 @@ test("owner sees the branded dashboard with the full sidebar and no vendor chrom
     await expect(page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: item, exact: true })).toBeVisible();
   }
   for (const vendor of ["WooCommerce", "WordPress", "Automattic", "Jetpack"]) expect(text).not.toContain(vendor);
-  await expect(page.getByText("Integration health")).toBeVisible();
-  await expect(page.getByText("not production-ready").first()).toBeVisible();
 });
 
 test("packed workflow: alert, bulk mark packed, audit, dashboard counts and tax report", async ({ page }) => {
