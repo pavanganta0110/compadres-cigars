@@ -13,14 +13,17 @@ function cardFacts(p: Product): string {
 
 export function ProductCard({ product }: { product: Product }) {
   const img = product.images[0];
-  // No photo yet: show the brand's logo instead of an empty black square.
-  const mark = !img ? BRAND_TILES[product.brand.slug] : undefined;
+  // No photo yet: show the brand's logo, or say so where the mark would look like a different cigar.
+  const tile = !img ? BRAND_TILES[product.brand.slug] : undefined;
+  const comingSoon = !img && tile?.noPhotoText;
+  const mark = comingSoon ? undefined : tile;
   const soldOut = product.stock <= 0;
   return (
     <article className="card">
       <Link href={`/products/${product.slug}`} className="card-media" aria-label={product.name}>
         {img && <Image src={img.path} alt={img.alt} fill sizes="(max-width:700px) 100vw, 360px" />}
         {mark && <Image className="card-fallback" src={mark.mark} alt={`${product.brand.name} logo`} fill sizes="(max-width:700px) 100vw, 360px" />}
+        {comingSoon && <span className="card-nophoto">Photo coming soon</span>}
         {soldOut && <span className="card-badge">Sold out</span>}
       </Link>
       <div className="card-body">

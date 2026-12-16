@@ -43,6 +43,7 @@ h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
 .card-media { position: relative; display: block; aspect-ratio: 4/3; background: #000; }
 .card-media img { object-fit: contain; }
 .card-media img.card-fallback { padding: 14%; }
+.card-nophoto { position: absolute; inset: 0; display: grid; place-items: center; color: #cbbfae; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
 .card-body { padding: 20px; }
 .card h3 a { color: var(--cream); text-decoration: none; }
 .price { font-family: var(--font-d); font-size: 1.7rem; color: var(--copper); margin: 0; font-weight: 600; font-variant-numeric: lining-nums; }
