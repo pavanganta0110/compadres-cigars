@@ -1,10 +1,10 @@
 -- New brands from the owner's Dec 15 photos: Ruff Ryders Cigars and Chi State of Mind Cigars; first Jet Smoke product (Queens Court).
--- Everything is created INACTIVE (hidden from the shop) with a placeholder price of $0 and stock 0: the owner has not given prices or counts.
--- Blend facts come only from the boxes in the photos. Idempotent.
+-- Everything is created INACTIVE (hidden from the shop) with stock 0 until the owner gives counts. Ruff Ryders prices are the owner's handwritten ecommerce prices from the price sheet;
+-- Jet Smoke and Chi State of Mind prices are still $0 placeholders. Blend facts come only from the boxes in the photos and the price sheet. Idempotent.
 insert into brands (slug, name, tagline, short_description, story, logo_path, hero_path, accent_color, template, display_order)
 select 'ruff-ryders-cigars', 'Ruff Ryders Cigars', 'Estd. 1988',
-  'Ruff Ryders cigars in three wrappers: Habano, Chocolate and Cameroon.',
-  E'Ruff Ryders is the hip-hop and lifestyle brand founded in 1988, now on a cigar band. The line is built in three wrappers: Habano, Chocolate and Cameroon. The 50 x 5 boxes hold 20 cigars and carry the Ruff Ryders “R” on the lid.',
+  'Ruff Ryders cigars: Habano and Chocolate robustos, and a Cameroon lancero.',
+  E'Ruff Ryders is the hip-hop and lifestyle brand founded in 1988, now on a cigar band. The line has two 50 x 5 robustos, Habano and Chocolate, in boxes of 20, and a 47 x 7 Cameroon lancero in a box of 10. The lids carry the Ruff Ryders “R”.',
   '/images/ruff-ryders-logo.jpg', '/images/ruff-ryders-habano-box.jpg', '#c8372d', 'default', 60
 where not exists (select 1 from brands where slug = 'ruff-ryders-cigars');
 
@@ -18,9 +18,9 @@ where not exists (select 1 from brands where slug = 'chi-state-of-mind-cigars');
 insert into products (brand_id, slug, sku, name, short_description, description, price_cents, stock, box_quantity, vitola, length_in, ring_gauge, country_of_origin, strength, wrapper, binder, filler, flavor_profile, placeholder_price, active)
 select * from (values
 ((select id from brands where slug='jet-smoke-cigars'), 'queens-court-toro-box-of-20', 'JETSMOKE-QUEENSCOURT-52X6-20', 'Queens Court Toro — Box of 20', 'Toro, 52 x 6. Box of 20. Sweet-tipped.', E'Inspired by Jason “The Jet” Terry. Sweet-tipped elegance with notes of vanilla and honey. Sold by the box only.', 0, 0, 20, 'Toro', 6, 52, null, null, null, null, null, 'Vanilla, honey', true, false),
-((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-habano-box-of-20', 'RUFFRYDERS-HABANO-50X5-20', 'Ruff Ryders Habano — Box of 20', '50 x 5, Habano. Box of 20.', 'Sold by the box only.', 0, 0, 20, 'Robusto', 5, 50, null, null, 'Habano', null, null, null, true, false),
-((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-chocolate-box-of-20', 'RUFFRYDERS-CHOCOLATE-50X5-20', 'Ruff Ryders Chocolate — Box of 20', '50 x 5, Chocolate. Box of 20.', 'Sold by the box only.', 0, 0, 20, 'Robusto', 5, 50, null, null, 'Chocolate', null, null, null, true, false),
-((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-cameroon', 'RUFFRYDERS-CAMEROON', 'Ruff Ryders Cameroon', 'Long format, Cameroon wrapper.', 'Size and box count to be confirmed.', 0, 0, 20, null, null, null, null, null, 'Cameroon', null, null, null, true, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-habano-robusto-box-of-20', 'RUFFRYDERS-HABANO-50X5-20', 'Ruff Ryders Habano Robusto — Box of 20', 'Robusto, 50 x 5, Habano. Box of 20.', 'Sold by the box only.', 29999, 0, 20, 'Robusto', 5, 50, null, null, 'Habano', null, null, null, false, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-chocolate-robusto-box-of-20', 'RUFFRYDERS-CHOCOLATE-50X5-20', 'Ruff Ryders Chocolate Robusto — Box of 20', 'Robusto, 50 x 5, Chocolate. Box of 20.', 'Sold by the box only.', 29999, 0, 20, 'Robusto', 5, 50, null, null, 'Chocolate', null, null, null, false, false),
+((select id from brands where slug='ruff-ryders-cigars'), 'ruff-ryders-cameroon-lancero-box-of-10', 'RUFFRYDERS-CAMEROON-47X7-10', 'Ruff Ryders Cameroon Lancero — Box of 10', 'Lancero, 47 x 7, Cameroon. Box of 10.', 'Sold by the box only.', 16999, 0, 10, 'Lancero', 7, 47, null, null, 'Cameroon', null, null, null, false, false),
 ((select id from brands where slug='chi-state-of-mind-cigars'), 'bautizado-en-fuego-maduro-box-of-10', 'CSM-BAUTIZADO-MADURO-54X6-10', 'Bautizado en Fuego Maduro — Box of 10', 'Toro, 6 x 54. Puro Nica, medium to full.', E'Maduro wrapper, Condega binder, Condega and Pueblo Nuevo filler, made in Estelí, Nicaragua. Notes of chocolate, pepper, nuts, leather and earth. Sold by the box only.', 0, 0, 10, 'Toro', 6, 54, 'Nicaragua', 'medium-full', 'Maduro', 'Condega', 'Condega and Pueblo Nuevo', 'Chocolate, pepper, nuts, leather, earth', true, false),
 ((select id from brands where slug='chi-state-of-mind-cigars'), 'el-segador-de-fuego-limited-edition-box-of-5', 'CSM-SEGADOR-LIMITED-5', 'El Segador de Fuego Limited Edition — Box of 5', 'Limited edition, Habano Nicaragua wrapper, medium to full.', E'Habano Nicaragua wrapper, Jalapa binder, Pueblo Nuevo and Estelí filler, made in Estelí, Nicaragua. Notes of earth, cream, vanilla, white chocolate and white pepper. Limited edition. Sold by the box only.', 0, 0, 5, null, null, null, 'Nicaragua', 'medium-full', 'Habano Nicaragua', 'Jalapa', 'Pueblo Nuevo and Estelí', 'Earth, cream, vanilla, white chocolate, white pepper', true, false)
 ) as v(brand_id, slug, sku, name, short_description, description, price_cents, stock, box_quantity, vitola, length_in, ring_gauge, country_of_origin, strength, wrapper, binder, filler, flavor_profile, placeholder_price, active)
@@ -34,7 +34,7 @@ from (values
   ('RUFFRYDERS-HABANO-50X5-20', '/images/ruff-ryders-habano-cigar.jpg', 'A single Ruff Ryders Habano cigar', 1),
   ('RUFFRYDERS-CHOCOLATE-50X5-20', '/images/ruff-ryders-chocolate-box.jpg', 'Open box of twenty Ruff Ryders Chocolate cigars', 0),
   ('RUFFRYDERS-CHOCOLATE-50X5-20', '/images/ruff-ryders-chocolate-cigar.jpg', 'A single Ruff Ryders Chocolate cigar', 1),
-  ('RUFFRYDERS-CAMEROON', '/images/ruff-ryders-cameroon-cigar.jpg', 'A single Ruff Ryders Cameroon cigar', 0),
+  ('RUFFRYDERS-CAMEROON-47X7-10', '/images/ruff-ryders-cameroon-cigar.jpg', 'A single Ruff Ryders Cameroon cigar', 0),
   ('CSM-BAUTIZADO-MADURO-54X6-10', '/images/chi-bautizado-box.jpg', 'Open box of ten Bautizado en Fuego Maduro cigars', 0),
   ('CSM-BAUTIZADO-MADURO-54X6-10', '/images/chi-bautizado-cigar.jpg', 'A single Bautizado en Fuego Maduro cigar', 1),
   ('CSM-SEGADOR-LIMITED-5', '/images/chi-segador-box.jpg', 'Open box of five El Segador de Fuego limited edition cigars', 0),
