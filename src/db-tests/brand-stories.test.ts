@@ -186,11 +186,10 @@ describe("Ruff Ryders / Chi State of Mind / Queens Court", () => {
     const brands = (await db.query<{ slug: string }>("select slug from brands where slug in ('ruff-ryders-cigars','chi-state-of-mind-cigars')")).rows;
     expect(brands).toHaveLength(2);
     const prods = (await db.query<{ sku: string; active: boolean; stock: number }>("select sku, active, stock from products where sku like 'RUFFRYDERS-%' or sku like 'CSM-%' or sku like 'JETSMOKE-%'")).rows;
-    expect(prods).toHaveLength(9);
-    // migration 45 gives all nine stock 10 and shows the seven that have prices; the two Chi State of Mind blends stay hidden
+    expect(prods).toHaveLength(10);
+    // every box has stock 10 and, since the Chi State of Mind price sheet (migration 47), all are shown
     expect(prods.every((p) => p.stock === 10)).toBe(true);
-    expect(prods.filter((p) => p.active)).toHaveLength(7);
-    expect(prods.filter((p) => !p.active).map((p) => p.sku).sort()).toEqual(["CSM-BAUTIZADO-MADURO-54X6-10", "CSM-SEGADOR-LIMITED-5"]);
+    expect(prods.filter((p) => p.active)).toHaveLength(10);
   });
   it("Chi State of Mind has the brand's own bio and the Segador is a 7 x 38 Lancero, safely run twice", async () => {
     const sql = readFileSync("supabase/migrations/20261216000046_chi_state_of_mind_bio.sql", "utf8");
@@ -201,5 +200,12 @@ describe("Ruff Ryders / Chi State of Mind / Queens Court", () => {
     const p = (await db.query<{ vitola: string; length_in: string; ring_gauge: number }>("select vitola, length_in, ring_gauge from products where sku = 'CSM-SEGADOR-LIMITED-5'")).rows[0];
     expect(p).toMatchObject({ vitola: "Lancero", ring_gauge: 38 });
     expect(Number(p.length_in)).toBe(7);
+  });
+  it("all three Chi State of Mind blends are $134.99 boxes of 10, safely run twice", async () => {
+    const sql = readFileSync("supabase/migrations/20261217000047_chi_state_of_mind_prices.sql", "utf8");
+    await db.exec(sql); await db.exec(sql);
+    const rows = (await db.query<{ price_cents: number; box_quantity: number; active: boolean }>("select price_cents, box_quantity, active from products where sku like 'CSM-%'")).rows;
+    expect(rows).toHaveLength(3);
+    for (const r of rows) expect(r).toMatchObject({ price_cents: 13499, box_quantity: 10, active: true });
   });
 });
