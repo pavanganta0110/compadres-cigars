@@ -34,7 +34,7 @@ export const BRAND_PHOTOS: Record<string, BrandPhotos> = {
     strip: {
       eyebrow: "The family",
       photos: [
-        { src: "/images/ruff-ryders-dmx.jpg", alt: "DMX shouting, wearing a heavy chain, with his name in black lettering", pos: "45% 30%" },
+        { src: "/images/ruff-ryders-dmx.jpg", alt: "DMX shouting, wearing a heavy chain, with his name in black lettering", pos: "0% 30%" },
         { src: "/images/ruff-ryders-eve.jpg", alt: "Eve performing on stage with a microphone, in long black gloves", pos: "45% 30%" },
         { src: "/images/ruff-ryders-the-lox.jpg", alt: "The three members of The LOX performing on stage in black varsity jackets", pos: "50% 35%" },
       ],
