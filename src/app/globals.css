@@ -306,6 +306,10 @@ h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
 .tile-b-jet .tile-mark { background: radial-gradient(260px 200px at 40% 45%, #1b1a10 0%, #0b0a08 80%); border-color: #7a6a1c; }
 .tile-b-jet .tile-mark img { padding: 12% 8%; }
 .tile-b-jet .eyebrow { color: #e6c53a; }
+.tile-b-ruff .tile-mark { background: #000; border-color: #9a9a9a; }
+.tile-b-ruff .tile-mark img { padding: 6%; }
+.tile-b-chi .tile-mark { background: #0a0a0c; border-color: #7a6a1c; }
+.tile-b-chi .tile-mark img { padding: 0; }
 
 /* Strips of portrait photos keep a 3:4 tile instead of a fixed height. */
 .photo-strip-row[data-tall] .strip-item { height: auto; aspect-ratio: 3 / 4; }
