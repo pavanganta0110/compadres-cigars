@@ -19,9 +19,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound();
   const variants = product.variant_group ? await getVariants(product.variant_group) : [];
   const images = (product.images.length ? product.images : variants.find((v) => v.images.length)?.images ?? []).map((im) => ({ path: im.path, alt: im.alt }));
-  // No photo yet: show the brand's logo instead of an empty gallery.
+  // No photo yet: show the brand's logo instead of an empty gallery, unless the gallery should say "Photo coming soon".
   const brandMark = BRAND_TILES[product.brand.slug];
-  if (!images.length && brandMark) images.push({ path: brandMark.mark, alt: `${product.brand.name} logo` });
+  if (!images.length && brandMark && !brandMark.noPhotoText) images.push({ path: brandMark.mark, alt: `${product.brand.name} logo` });
   return (
     <main id="main" className="section product">
       <ProductGallery images={images} />

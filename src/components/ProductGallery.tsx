@@ -22,7 +22,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
     if (!open && d.open) d.close();
   }, [open]);
 
-  if (n === 0) return <div className="gallery"><div className="gallery-main gallery-empty" role="img" aria-label="No photo available yet" /></div>;
+  if (n === 0) return <div className="gallery"><div className="gallery-main gallery-empty" role="img" ><p>Photo coming soon</p></div></div>;
 
   const onKey = (e: KeyboardEvent) => {
     if (n < 2) return;
