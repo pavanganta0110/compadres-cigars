@@ -24,7 +24,7 @@ const ISLEY_ACCOMPLISHMENTS = [
   { head: "1959", text: "Co-wrote the hit “Shout”" },
   { head: "Grammy", text: "Lifetime Achievement Award, 2014, with The Isley Brothers" },
   { head: "2026", text: "Star on the Hollywood Walk of Fame" },
-  { head: "7 decades", text: "Chart appearances spanning seven decades" },
+  { head: "6 decades", text: "Chart appearances spanning six decades" },
   { head: "No. 1", text: "“Make Me Say It Again, Girl” with Beyoncé held the top spot on Billboard’s Adult R&B Airplay chart for five weeks" },
   { head: "Today", text: "Still recording and performing for audiences around the world" },
 ];
