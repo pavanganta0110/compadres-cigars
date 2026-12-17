@@ -37,8 +37,10 @@ test("browse: home, shop (no filter bar), brands, product", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Shop" })).toBeVisible();
   await expect(page.getByText(/results/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: /The Plug/ }).first()).toBeVisible();
+  await expect(page.getByText("WARNING: Cigars Are Not A Safe Alternative To Cigarettes.")).toBeVisible();
   await page.goto("/brands/sugarhill");
   await expect(page.getByRole("heading", { level: 1, name: "Sugarhill" })).toBeVisible();
+  await expect(page.getByText("WARNING: Cigars Are Not A Safe Alternative To Cigarettes.")).toBeVisible();
   await page.goto("/products/the-plug-box-of-10");
   await expect(page.getByText("$429.99").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Add to Cart" })).toBeEnabled();
